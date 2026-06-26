@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Experience the finest artisanal coffee at Aroma Coffee Cafe. Sourced ethically, roasted locally, and crafted with love.">
+    <title>Aroma Coffee Cafe | Premium Artisanal Coffee Shop</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../static/css/styles.css">
+</head>
+<body>
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Header Navigation -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-mug-hot logo-icon"></i>
+                <span class="logo-text">Aroma <span class="accent-text">Cafe</span></span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#quiz" class="nav-link">Coffee Finder</a></li>
+                    <li><a href="#menu" class="nav-link">Menu</a></li>
+                    <li><a href="#about" class="nav-link">About Us</a></li>
+                    <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon moon-icon"></i>
+                    <i class="fa-solid fa-sun sun-icon"></i>
+                </button>
+
+                <!-- Shopping Cart Icon -->
+                <button id="cart-toggle-btn" class="cart-btn" aria-label="Open Shopping Cart">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span id="cart-badge" class="cart-badge">0</span>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-bg-overlay"></div>
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <span class="hero-subtitle">Welcome to Aroma Coffee Cafe</span>
+                    <h1 class="hero-title">Awaken Your Senses, One Cup at a Time</h1>
+                    <p class="hero-description">
+                        Indulge in our carefully selected single-origin beans, roasted in-house to reveal complex flavor profiles. Taste the craftsmanship of master baristas.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#menu" class="btn btn-primary">Explore Menu</a>
+                        <a href="#quiz" class="btn btn-secondary">Find Your Blend</a>
+                    </div>
+                </div>
+                <div class="hero-image-container">
+                    <div class="blob-bg"></div>
+                    <img src="../static/assets/coffee_hero.png" alt="Aroma Coffee Signature Brew" class="hero-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- Coffee Finder Quiz Section -->
+        <section id="quiz" class="quiz-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">Quiz</span>
+                    <h2 class="section-title">Find Your Perfect Brew</h2>
+                    <p class="section-description mx-auto">
+                        Not sure what to order? Take our quick 3-step coffee finder quiz, and our baristas will suggest the exact match for your palate.
+                    </p>
+                </div>
+
+                <div class="quiz-card-container">
+                    <div class="quiz-card glass-panel" id="quiz-card">
+                        <!-- Step 1 -->
+                        <div class="quiz-step active" data-step="1">
+                            <h3 class="quiz-question">How do you prefer the temperature of your coffee?</h3>
+                            <div class="quiz-options">
+                                <button class="quiz-opt-btn" data-value="hot">
+                                    <i class="fa-solid fa-fire option-icon"></i>
+                                    <span class="option-title">Hot & Cozy</span>
+                                    <span class="option-desc">Perfect for a warm start to the day.</span>
+                                </button>
+                                <button class="quiz-opt-btn" data-value="iced">
+                                    <i class="fa-solid fa-snowflake option-icon"></i>
+                                    <span class="option-title">Iced & Refreshing</span>
+                                    <span class="option-desc">Chilled to perfection over slow-melting ice.</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="quiz-step" data-step="2">
+                            <h3 class="quiz-question">What kind of milk preference do you have?</h3>
+                            <div class="quiz-options">
+                                <button class="quiz-opt-btn" data-value="black">
+                                    <i class="fa-solid fa-seedling option-icon"></i>
+                                    <span class="option-title">Black & Bold</span>
+                                    <span class="option-desc">Pure coffee, no dairy or milk alternatives.</span>
+                                </button>
+                                <button class="quiz-opt-btn" data-value="milky">
+                                    <i class="fa-solid fa-cow option-icon"></i>
+                                    <span class="option-title">Milky & Creamy</span>
+                                    <span class="option-desc">Steamed whole milk or dairy-free alternatives.</span>
+                                </button>
+                            </div>
+                            <div class="quiz-navigation">
+                                <button class="btn btn-text quiz-back-btn"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="quiz-step" data-step="3">
+                            <h3 class="quiz-question">What flavor profile are you looking for?</h3>
+                            <div class="quiz-options">
+                                <button class="quiz-opt-btn" data-value="strong">
+                                    <i class="fa-solid fa-bolt option-icon"></i>
+                                    <span class="option-title">Strong & Intense</span>
+                                    <span class="option-desc">Deeper roasts, bold aroma, and bitter notes.</span>
+                                </button>
+                                <button class="quiz-opt-btn" data-value="sweet">
+                                    <i class="fa-solid fa-cookie option-icon"></i>
+                                    <span class="option-title">Sweet & Flavored</span>
+                                    <span class="option-desc">Enhanced with caramel, vanilla, or spices.</span>
+                                </button>
+                            </div>
+                            <div class="quiz-navigation">
+                                <button class="btn btn-text quiz-back-btn"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                            </div>
+                        </div>
+
+                        <!-- Results Step -->
+                        <div class="quiz-step" data-step="result">
+                            <div class="result-animation">
+                                <i class="fa-solid fa-circle-check success-icon"></i>
+                            </div>
+                            <h3 class="quiz-question">We Found Your Match!</h3>
+                            <div class="recommended-product-card" id="recommended-product-container">
+                                <!-- Dynamic recommendation content injected by JS -->
+                            </div>
+                            <div class="quiz-navigation">
+                                <button class="btn btn-secondary" id="restart-quiz-btn">Take Quiz Again</button>
+                                <button class="btn btn-primary" id="add-recommended-btn">Add to Order</button>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Progress Bar -->
+                        <div class="quiz-progress-container" id="quiz-progress-container">
+                            <div class="quiz-progress-bar" id="quiz-progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="menu-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">Our Menu</span>
+                    <h2 class="section-title">Crafted Beverages</h2>
+                    <p class="section-description mx-auto">
+                        Explore our handcrafted menu of specialty espresso, filter, and refreshing cold drinks, customized precisely to your liking.
+                    </p>
+                </div>
+
+                <!-- Menu Categories -->
+                <div class="menu-categories">
+                    <button class="category-btn active" data-category="all">All Drinks</button>
+                    <button class="category-btn" data-category="hot">Hot Coffee</button>
+                    <button class="category-btn" data-category="cold">Cold Drinks</button>
+                    <button class="category-btn" data-category="signature">Signatures</button>
+                </div>
+
+                <!-- Menu Grid -->
+                <div class="menu-grid" id="menu-grid">
+                    <!-- Cards will be populated dynamically, but we define static mock-ups for SEO/JS loading -->
+                    
+                    <!-- Light Roast Coffee -->
+                    <div class="menu-card glass-panel" data-category="hot" id="item-light-roast">
+                        <div class="menu-img-container">
+                            <img src="../static/assets/coffee_light.png" alt="Aroma Light Roast Coffee" class="menu-img">
+                            <span class="item-tag">Single Origin</span>
+                        </div>
+                        <div class="menu-info">
+                            <div class="menu-title-row">
+                                <h3 class="item-title">Ethiopian Light Roast</h3>
+                                <span class="item-price">$4.50</span>
+                            </div>
+                            <p class="item-desc">Bright, citrusy flavor profile with floral jasmine accents and a tea-like finish.</p>
+                            <div class="item-customizations">
+                                <select class="size-select" aria-label="Select Size">
+                                    <option value="S">Small (12oz)</option>
+                                    <option value="M" selected>Medium (16oz)</option>
+                                    <option value="L">Large (20oz) (+$0.75)</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-add-to-cart" data-id="light-roast" data-name="Ethiopian Light Roast" data-price="4.50">
+                                <i class="fa-solid fa-plus"></i> Add to Order
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Medium Roast Coffee -->
+                    <div class="menu-card glass-panel" data-category="hot" id="item-medium-roast">
+                        <div class="menu-img-container">
+                            <img src="../static/assets/coffee_medium.png" alt="Aroma Medium Roast Coffee" class="menu-img">
+                            <span class="item-tag">Barista Pick</span>
+                        </div>
+                        <div class="menu-info">
+                            <div class="menu-title-row">
+                                <h3 class="item-title">Colombian Medium Roast</h3>
+                                <span class="item-price">$4.75</span>
+                            </div>
+                            <p class="item-desc">Perfectly balanced brew with notes of toasted caramel, milk chocolate, and sweet hazelnut.</p>
+                            <div class="item-customizations">
+                                <select class="size-select" aria-label="Select Size">
+                                    <option value="S">Small (12oz)</option>
+                                    <option value="M" selected>Medium (16oz)</option>
+                                    <option value="L">Large (20oz) (+$0.75)</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-add-to-cart" data-id="medium-roast" data-name="Colombian Medium Roast" data-price="4.75">
+                                <i class="fa-solid fa-plus"></i> Add to Order
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dark Roast Coffee -->
+                    <div class="menu-card glass-panel" data-category="hot" id="item-dark-roast">
+                        <div class="menu-img-container">
+                            <img src="../static/assets/coffee_dark.png" alt="Aroma Dark Roast Coffee" class="menu-img">
+                            <span class="item-tag">Classic Bold</span>
+                        </div>
+                        <div class="menu-info">
+                            <div class="menu-title-row">
+                                <h3 class="item-title">Sumatran Dark Roast</h3>
+                                <span class="item-price">$4.95</span>
+                            </div>
+                            <p class="item-desc">Intense, full-bodied cup showing deep dark chocolate, earthy spices, and smoky complexity.</p>
+                            <div class="item-customizations">
+                                <select class="size-select" aria-label="Select Size">
+                                    <option value="S">Small (12oz)</option>
+                                    <option value="M" selected>Medium (16oz)</option>
+                                    <option value="L">Large (20oz) (+$0.75)</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-add-to-cart" data-id="dark-roast" data-name="Sumatran Dark Roast" data-price="4.95">
+                                <i class="fa-solid fa-plus"></i> Add to Order
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Salted Caramel Macchiato -->
+                    <div class="menu-card glass-panel" data-category="signature" id="item-caramel-macchiato">
+                        <div class="menu-img-container">
+                            <!-- Fallback to hero image styled differently or generic -->
+                            <img src="../static/assets/coffee_hero.png" alt="Salted Caramel Macchiato" class="menu-img custom-rotate">
+                            <span class="item-tag-signature">Signature</span>
+                        </div>
+                        <div class="menu-info">
+                            <div class="menu-title-row">
+                                <h3 class="item-title">Caramel Macchiato</h3>
+                                <span class="item-price">$5.50</span>
+                            </div>
+                            <p class="item-desc">Creamy espresso poured over steamed vanilla-sweetened milk, drizzled with homemade caramel.</p>
+                            <div class="item-customizations">
+                                <select class="size-select" aria-label="Select Size">
+                                    <option value="S">Small (12oz)</option>
+                                    <option value="M" selected>Medium (16oz)</option>
+                                    <option value="L">Large (20oz) (+$0.75)</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-add-to-cart" data-id="caramel-macchiato" data-name="Caramel Macchiato" data-price="5.50">
+                                <i class="fa-solid fa-plus"></i> Add to Order
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Shakerato Cold Brew -->
+                    <div class="menu-card glass-panel" data-category="cold" id="item-cold-brew">
+                        <div class="menu-img-container">
+                            <img src="../static/assets/coffee_light.png" alt="Nitro Cold Brew" class="menu-img filter-cold">
+                            <span class="item-tag-cold">Cold Brew</span>
+                        </div>
+                        <div class="menu-info">
+                            <div class="menu-title-row">
+                                <h3 class="item-title">Nitro Cold Brew</h3>
+                                <span class="item-price">$5.25</span>
+                            </div>
+                            <p class="item-desc">Slow-steeped for 20 hours, infused with nitrogen to pour a velvety-smooth, creamy draft coffee.</p>
+                            <div class="item-customizations">
+                                <select class="size-select" aria-label="Select Size">
+                                    <option value="S">Small (12oz)</option>
+                                    <option value="M" selected>Medium (16oz)</option>
+                                    <option value="L">Large (20oz) (+$0.75)</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-add-to-cart" data-id="nitro-cold" data-name="Nitro Cold Brew" data-price="5.25">
+                                <i class="fa-solid fa-plus"></i> Add to Order
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Espresso Romano -->
+                    <div class="menu-card glass-panel" data-category="signature" id="item-espresso-romano">
+                        <div class="menu-img-container">
+                            <img src="../static/assets/coffee_medium.png" alt="Espresso Romano" class="menu-img filter-shot">
+                            <span class="item-tag-signature">Specialty</span>
+                        </div>
+                        <div class="menu-info">
+                            <div class="menu-title-row">
+                                <h3 class="item-title">Espresso Romano</h3>
+                                <span class="item-price">$3.80</span>
+                            </div>
+                            <p class="item-desc">A double-shot of sweet espresso pulled directly over a slice of organic lemon to highlight crisp acidity.</p>
+                            <div class="item-customizations">
+                                <select class="size-select" aria-label="Select Size">
+                                    <option value="S" selected>Double Shot (2oz)</option>
+                                    <option value="M">Triple Shot (3oz) (+$0.50)</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-add-to-cart" data-id="espresso-romano" data-name="Espresso Romano" data-price="3.80">
+                                <i class="fa-solid fa-plus"></i> Add to Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="about-section">
+            <div class="container about-container">
+                <div class="about-img-group">
+                    <div class="photo-frame-border"></div>
+                    <img src="../static/assets/coffee_shop_interior.png" alt="Inside Aroma Coffee Cafe" class="about-shop-img">
+                    <div class="stats-badge glass-panel">
+                        <span class="stats-number">10+</span>
+                        <span class="stats-label">Years of Crafting</span>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <span class="section-subtitle">Our Heritage</span>
+                    <h2 class="section-title">Crafting Coffee with Passion and Purpose</h2>
+                    <p class="about-text">
+                        Founded in 2016, **Aroma Coffee Cafe** has grown from a humble neighborhood corner stand into a sanctuary for coffee aficionados. We are dedicated to the science and art of the "Third Wave" coffee movement.
+                    </p>
+                    <p class="about-text">
+                        We work directly with certified family-owned farms in Ethiopia, Colombia, and Sumatra. By securing micro-lots at fair prices, we ensure sustainable farming while offering you rare, unforgettable cup profiles. Every roast profile is meticulously calculated and manually fine-tuned to capture the essence of its origin.
+                    </p>
+                    <div class="features-checklist">
+                        <div class="checklist-item">
+                            <i class="fa-solid fa-circle-check check-icon"></i>
+                            <span>100% Organically Sourced Beans</span>
+                        </div>
+                        <div class="checklist-item">
+                            <i class="fa-solid fa-circle-check check-icon"></i>
+                            <span>In-House Micro-Batch Roasting</span>
+                        </div>
+                        <div class="checklist-item">
+                            <i class="fa-solid fa-circle-check check-icon"></i>
+                            <span>Certified Specialty Baristas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="testimonials-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">Testimonials</span>
+                    <h2 class="section-title">What Our Patrons Say</h2>
+                    <p class="section-description mx-auto">
+                        We pride ourselves on the relationships built over every espresso. Here are thoughts shared by our community of regulars.
+                    </p>
+                </div>
+
+                <div class="testimonials-grid">
+                    <div class="testimonial-card glass-panel">
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="quote">"Aroma Cafe has completely changed my coffee standard. The Ethiopian Light Roast is fruitier than anything I've tried. The space is lovely for reading."</p>
+                        <div class="user-info">
+                            <div class="user-avatar">
+                                <span class="avatar-placeholder">EC</span>
+                            </div>
+                            <div>
+                                <h4 class="user-name">Eleanor Vance</h4>
+                                <span class="user-role">Regular Patron</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card glass-panel">
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="quote">"The Nitro Cold Brew here is creamy like velvet, without even adding sugar or milk. Baristas are extremely knowledgeable and passionate about their craft."</p>
+                        <div class="user-info">
+                            <div class="user-avatar">
+                                <span class="avatar-placeholder">MR</span>
+                            </div>
+                            <div>
+                                <h4 class="user-name">Marcus Reed</h4>
+                                <span class="user-role">Coffee Enthusiast</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card glass-panel">
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star-half-stroke"></i>
+                        </div>
+                        <p class="quote">"The Coffee Finder quiz suggested the Colombian Medium Roast for my morning cup, and it was spot on. A great UI and even better coffee experience!"</p>
+                        <div class="user-info">
+                            <div class="user-avatar">
+                                <span class="avatar-placeholder">SP</span>
+                            </div>
+                            <div>
+                                <h4 class="user-name">Sophia Patel</h4>
+                                <span class="user-role">UI Designer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container contact-container">
+                <div class="contact-info-panel glass-panel">
+                    <h3 class="contact-subtitle">Get In Touch</h3>
+                    <h2 class="contact-title">Visit Aroma Cafe</h2>
+                    <p class="contact-description">
+                        Have questions about our brewing classes, corporate catering, or wholesale beans? Drop us a line or swing by.
+                    </p>
+
+                    <div class="contact-details">
+                        <div class="contact-detail-item">
+                            <i class="fa-solid fa-location-dot contact-icon"></i>
+                            <div>
+                                <h4>Location</h4>
+                                <p>452 Aroma Blvd, Seattle, WA 98101</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-detail-item">
+                            <i class="fa-solid fa-clock contact-icon"></i>
+                            <div>
+                                <h4>Opening Hours</h4>
+                                <p>Mon - Fri: 6:00 AM - 7:00 PM</p>
+                                <p>Sat - Sun: 7:00 AM - 8:00 PM</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-detail-item">
+                            <i class="fa-solid fa-envelope contact-icon"></i>
+                            <div>
+                                <h4>Email & Phone</h4>
+                                <p>hello@aromacafe.com</p>
+                                <p>+1 (206) 555-0142</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-panel glass-panel">
+                    <form id="contact-form" class="contact-form" novalidate>
+                        <div class="form-group">
+                            <label for="form-name">Full Name</label>
+                            <input type="text" id="form-name" class="form-control" placeholder="Your Name" required>
+                            <span class="error-msg" id="name-error">Please enter your name</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="form-email">Email Address</label>
+                            <input type="email" id="form-email" class="form-control" placeholder="yourname@domain.com" required>
+                            <span class="error-msg" id="email-error">Please enter a valid email address</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="form-message">Your Message</label>
+                            <textarea id="form-message" rows="5" class="form-control" placeholder="How can we help you?" required></textarea>
+                            <span class="error-msg" id="message-error">Please write a message</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            Send Message <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                    
+                    <!-- Contact Form Success Message -->
+                    <div id="contact-success" class="contact-success-state">
+                        <i class="fa-solid fa-paper-plane success-icon"></i>
+                        <h3>Message Sent Successfully!</h3>
+                        <p>Thank you for reaching out to Aroma Coffee Cafe. We will get back to you within 24 hours.</p>
+                        <button class="btn btn-secondary" id="reset-contact-btn">Send Another Message</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <i class="fa-solid fa-mug-hot logo-icon"></i>
+                    <span class="logo-text">Aroma <span class="accent-text">Cafe</span></span>
+                </a>
+                <p>Bringing you roasted-to-perfection beans and masterfully crafted espresso since 2016.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="Yelp"><i class="fa-brands fa-yelp"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#quiz">Coffee Finder</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-newsletter">
+                <h4>Join the Aroma Club</h4>
+                <p>Subscribe to receive news, brewing secrets, and exclusive coffee tasting invites.</p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" placeholder="Your Email Address" aria-label="Email for Newsletter" required>
+                    <button type="submit" class="btn btn-accent" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-container">
+                <p>&copy; 2026 Aroma Coffee Cafe. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Drawer -->
+    <div id="cart-drawer-overlay" class="cart-drawer-overlay"></div>
+    <aside id="cart-drawer" class="cart-drawer" aria-label="Shopping Cart">
+        <div class="cart-header">
+            <h3>Your Order</h3>
+            <button id="cart-close-btn" class="cart-close-btn" aria-label="Close Shopping Cart">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items Container -->
+        <div id="cart-items-container" class="cart-items-container">
+            <!-- Dynamic Cart Items Injected by JS -->
+            <div class="cart-empty-state">
+                <i class="fa-solid fa-bag-shopping empty-icon"></i>
+                <p>Your cart is empty.</p>
+                <a href="#menu" class="btn btn-secondary cart-shop-btn">View Menu</a>
+            </div>
+        </div>
+
+        <!-- Cart Footer -->
+        <div class="cart-footer" id="cart-footer" style="display: none;">
+            <div class="cart-totals">
+                <div class="totals-row">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">$0.00</span>
+                </div>
+                <div class="totals-row">
+                    <span>Tax (10%)</span>
+                    <span id="cart-tax">$0.00</span>
+                </div>
+                <hr>
+                <div class="totals-row total-amount">
+                    <span>Total</span>
+                    <span id="cart-total-amount">$0.00</span>
+                </div>
+            </div>
+            <button id="checkout-btn" class="btn btn-primary btn-block checkout-btn">
+                Confirm Order & Checkout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Custom JS -->
+    <script src="../static/js/script.js"></script>
+</body>
+</html>
